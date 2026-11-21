@@ -1,7 +1,11 @@
-"""Benchmark nos cenários do relatório: 100, 1.000 e 10.000 registros.
+"""Benchmark: Parte 1 (listas) x Parte 2 (AVL).
 
-Uso (a partir da raiz do projeto):  python parte2/benchmark_relatorio.py
-Gera parte2/resultados_relatorio.csv e imprime a tabela em Markdown.
+Uso (a partir da raiz do projeto):
+    python testes/benchmark.py            # testes + medições
+    python testes/testes_corretude.py     # apenas os testes de corretude
+
+Antes de medir, executa os testes de corretude. As medições usam 100,
+1.000 e 10.000 registros e salvam os tempos em testes/resultados.csv.
 """
 import csv
 import gc
@@ -12,11 +16,12 @@ import sys
 import time
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, "..", "parte1"))
+sys.path.insert(0, os.path.join(RAIZ, "..", "parte2"))
 
 import TDE_parte1 as p1  # noqa: E402
 import TDE_parte2 as p2  # noqa: E402
+from testes_corretude import testar  # noqa: E402
 
 SEMENTE = 2026
 TAMANHOS = [100, 1000, 10000]
@@ -190,6 +195,7 @@ CENARIOS = [
 
 
 def main():
+    testar()
     print(f"Python {sys.version.split()[0]} | semente {SEMENTE} | "
           f"mediana de {REPETICOES} execuções")
     linhas = []
@@ -206,7 +212,7 @@ def main():
             print(f"| {nome} | {n} | {base:.3f} | {otim:.3f} | "
                   f"{ganho:.2f} | {variacao:.1f} |", flush=True)
 
-    with open(os.path.join(RAIZ, "resultados_relatorio.csv"), "w",
+    with open(os.path.join(RAIZ, "resultados.csv"), "w",
               newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["operacao", "registros", "base_ms", "otimizada_ms",

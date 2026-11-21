@@ -9,6 +9,8 @@ O projeto tem duas versões, mantidas lado a lado para comparar o desempenho:
 | Parte 1 | [`parte1/TDE_parte1.py`](parte1/TDE_parte1.py) | Listas, busca linear, Insertion Sort |
 | Parte 2 (otimizada) | [`parte2/TDE_parte2.py`](parte2/TDE_parte2.py) | Árvore AVL, percursos, busca na árvore, Merge Sort |
 
+Os testes de corretude e o benchmark ficam em [`testes/`](testes).
+
 Só a biblioteca padrão do Python 3 é usada, e todas as estruturas e algoritmos são implementados manualmente.
 
 ## Como executar
@@ -48,25 +50,30 @@ Cadastre um carregador (opção **2**), crie uma ordem (opção **6**), atenda a
 | Carregador tem ordens? | O(m) | O(1) |
 | Cadastrar ordem | O(1) | O(log n) |
 
-## Desempenho
+## Testes e desempenho
 
-O arquivo [`parte2/benchmark.py`](parte2/benchmark.py) roda testes de corretude (invariantes da AVL, percursos, Merge Sort contra `sorted` e equivalência da fila com a Parte 1) e compara as duas versões. Resultado completo em [`parte2/resultados_benchmark.md`](parte2/resultados_benchmark.md).
+A pasta [`testes/`](testes) reúne:
 
-Com n = 8000 (mediana de 5 execuções):
+- [`testes_corretude.py`](testes/testes_corretude.py): invariantes da AVL, percursos, Merge Sort comparado com `sorted` e equivalência da fila com a Parte 1;
+- [`benchmark.py`](testes/benchmark.py): roda os testes e mede as duas versões com 100, 1.000 e 10.000 registros (mediana de 5 execuções);
+- [`resultados.csv`](testes/resultados.csv): tempos obtidos, usados no relatório.
+
+```bash
+python testes/testes_corretude.py   # só os testes
+python testes/benchmark.py          # testes + medições
+```
+
+Com 10.000 registros:
 
 | Operação | Parte 1 | Parte 2 |
 |---|---:|---:|
-| 1000 buscas por código | 247 ms | 0,6 ms |
-| Ordenar por potência (entrada aleatória) | 1973 ms | 17 ms |
-| Atender todas as ordens | 2416 ms | 43 ms |
-| Checar "carregador tem ordens?" (200 consultas) | 64 ms | 0,04 ms |
-| Cadastrar 8000 ordens | 2 ms | 123 ms |
+| 1.000 buscas por código inexistente | 582 ms | 0,77 ms |
+| Listagem por potência (entrada aleatória) | 4.134 ms | 40 ms |
+| Atender todas as ordens | 4.933 ms | 57 ms |
+| 1.000 verificações "carregador tem ordens?" | 397 ms | 0,22 ms |
+| Cadastrar 10.000 ordens | 2,9 ms | 153 ms |
 
 A Parte 2 perde no cadastro, porque a AVL paga o balanceamento a cada inserção, e na ordenação de uma entrada já decrescente, em que o Insertion Sort faz uma única passada.
-
-```bash
-python parte2/benchmark.py
-```
 
 ## Contexto acadêmico
 
