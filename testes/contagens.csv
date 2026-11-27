@@ -1,0 +1,16 @@
+operacao,registros,base_contagem,teoria_base,otimizada_contagem,teoria_otimizada
+Busca existente (elementos por busca),100,51.9,~n/2 = 50,5.8,"<= 1,44·log2 n = 9.6"
+Busca inexistente (elementos por busca),100,100.0,n = 100,7.0,"<= 1,44·log2 n = 9.6"
+Ordenação aleatória (comparações),100,2075.0,~n²/4 = 2500,537.0,<= n·log2 n = 664
+Ordenação já ordenada (comparações),100,99.0,n-1 = 99,316.0,<= n·log2 n = 664
+Ordenação inversa (comparações),100,4950.0,n(n-1)/2 = 4950,357.0,<= n·log2 n = 664
+Busca existente (elementos por busca),1000,516.8,~n/2 = 500,9.0,"<= 1,44·log2 n = 14.4"
+Busca inexistente (elementos por busca),1000,1000.0,n = 1000,10.0,"<= 1,44·log2 n = 14.4"
+Ordenação aleatória (comparações),1000,245994.0,~n²/4 = 250000,8698.0,<= n·log2 n = 9966
+Ordenação já ordenada (comparações),1000,999.0,n-1 = 999,4932.0,<= n·log2 n = 9966
+Ordenação inversa (comparações),1000,499491.0,n(n-1)/2 = 499500,5098.0,<= n·log2 n = 9966
+Busca existente (elementos por busca),10000,5180.9,~n/2 = 5000,12.4,"<= 1,44·log2 n = 19.1"
+Busca inexistente (elementos por busca),10000,10000.0,n = 10000,14.0,"<= 1,44·log2 n = 19.1"
+Ordenação aleatória (comparações),10000,24952436.0,~n²/4 = 25000000,120518.0,<= n·log2 n = 132877
+Ordenação já ordenada (comparações),10000,9999.0,n-1 = 9999,64608.0,<= n·log2 n = 132877
+Ordenação inversa (comparações),10000,49987465.0,n(n-1)/2 = 49995000,71905.0,<= n·log2 n = 132877

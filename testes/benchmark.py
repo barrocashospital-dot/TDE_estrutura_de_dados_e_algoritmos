@@ -30,7 +30,7 @@ CONSULTAS = 1000
 
 
 def medir(preparo, medida):
-    """Mediana em ms de REPETICOES execuções; o preparo não é cronometrado."""
+    """Tempos em ms de REPETICOES execuções; o preparo não é cronometrado."""
     tempos = []
     for _ in range(REPETICOES):
         estado = preparo()
@@ -41,7 +41,7 @@ def medir(preparo, medida):
         t1 = time.perf_counter()
         gc.enable()
         tempos.append((t1 - t0) * 1000)
-    return statistics.median(tempos)
+    return tempos
 
 
 def potencias(n, ordem):
@@ -115,9 +115,14 @@ def atendimento(n):
         return [{"codigo": i, "prioridade": p, "status": "pendente"}
                 for i, p in enumerate(prioridades, start=1)]
 
+    # Mesmo trabalho de atender_proxima_ordem (Parte 1), sem o print:
+    # retira da fila, marca como concluída e empilha no histórico.
     def med_v1(fila):
+        historico = []
         while fila:
-            fila.pop(p1.indice_maior_prioridade(fila))
+            ordem = fila.pop(p1.indice_maior_prioridade(fila))
+            ordem["status"] = "concluida"
+            historico.append(ordem)
 
     def prep_v2():
         dados = p2.Dados()
@@ -159,10 +164,14 @@ def checagem_remocao(n):
 def cadastro(n):
     rnd = random.Random(SEMENTE)
     prioridades = [rnd.randint(1, 3) for _ in range(n)]
+    carregadores = base_v1(1)
 
+    # Mesmo trabalho de cadastrar_ordem (Parte 1), sem input/print:
+    # valida o carregador pela busca e insere na lista e na fila.
     def v1(_):
         ordens, fila = [], []
         for i, p in enumerate(prioridades, start=1):
+            p1.buscar_indice_carregador(carregadores, 1)
             o = {"codigo": i, "carregador_id": 1, "descricao": "d",
                  "prioridade": p, "status": "pendente"}
             ordens.append(o)
@@ -180,6 +189,26 @@ def cadastro(n):
     return medir(lambda: None, v1), medir(prep_v2, v2)
 
 
+def remocao(n):
+    """Remove todos os n carregadores, em ordem aleatória (nenhum tem
+    ordens). Parte 1: busca linear + pop da lista, como em
+    remover_carregador; Parte 2: busca + remoção na AVL."""
+    codigos = list(range(1, n + 1))
+    random.Random(SEMENTE).shuffle(codigos)
+
+    def med_v1(lista):
+        for c in codigos:
+            indice = p1.buscar_indice_carregador(lista, c)
+            lista.pop(indice)
+
+    def med_v2(dados):
+        for c in codigos:
+            p2.remover_carregador_dados(dados, p2.buscar_carregador(dados, c))
+
+    return (medir(lambda: base_v1(n), med_v1),
+            medir(lambda: base_v2(n), med_v2))
+
+
 CENARIOS = [
     ("Busca existente (1.000 consultas)", lambda n: busca(n, True)),
     ("Busca inexistente (1.000 consultas)", lambda n: busca(n, False)),
@@ -191,6 +220,7 @@ CENARIOS = [
     ("Atender todas as ordens", atendimento),
     ("Verificar ordens do carregador (1.000x)", checagem_remocao),
     ("Cadastro de ordens", cadastro),
+    ("Remoção de todos os carregadores", remocao),
 ]
 
 
@@ -199,16 +229,25 @@ def main():
     print(f"Python {sys.version.split()[0]} | semente {SEMENTE} | "
           f"mediana de {REPETICOES} execuções")
     linhas = []
+    repeticoes = []
     print("| Operação | Registros | Base (ms) | Otimizada (ms) | Ganho (x) "
           "| Variação (%) |")
     print("|---|---:|---:|---:|---:|---:|")
     for nome, funcao in CENARIOS:
         for n in TAMANHOS:
-            base, otim = funcao(n)
+            tempos_base, tempos_otim = funcao(n)
+            base = statistics.median(tempos_base)
+            otim = statistics.median(tempos_otim)
             ganho = base / otim
             variacao = (base - otim) / base * 100
             linhas.append([nome, n, f"{base:.4f}", f"{otim:.4f}",
-                           f"{ganho:.2f}", f"{variacao:.1f}"])
+                           f"{ganho:.2f}", f"{variacao:.1f}",
+                           f"{statistics.stdev(tempos_base):.4f}",
+                           f"{statistics.stdev(tempos_otim):.4f}"])
+            for versao, tempos in (("base", tempos_base),
+                                   ("otimizada", tempos_otim)):
+                for i, t in enumerate(tempos, start=1):
+                    repeticoes.append([nome, n, versao, i, f"{t:.4f}"])
             print(f"| {nome} | {n} | {base:.3f} | {otim:.3f} | "
                   f"{ganho:.2f} | {variacao:.1f} |", flush=True)
 
@@ -216,8 +255,15 @@ def main():
               newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["operacao", "registros", "base_ms", "otimizada_ms",
-                    "ganho_x", "variacao_pct"])
+                    "ganho_x", "variacao_pct", "desvio_base_ms",
+                    "desvio_otimizada_ms"])
         w.writerows(linhas)
+    with open(os.path.join(RAIZ, "resultados_repeticoes.csv"), "w",
+              newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["operacao", "registros", "versao", "repeticao",
+                    "tempo_ms"])
+        w.writerows(repeticoes)
 
 
 if __name__ == "__main__":

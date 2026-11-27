@@ -54,26 +54,49 @@ Cadastre um carregador (opção **2**), crie uma ordem (opção **6**), atenda a
 
 A pasta [`testes/`](testes) reúne:
 
-- [`testes_corretude.py`](testes/testes_corretude.py): invariantes da AVL, percursos, Merge Sort comparado com `sorted` e equivalência da fila com a Parte 1;
-- [`benchmark.py`](testes/benchmark.py): roda os testes e mede as duas versões com 100, 1.000 e 10.000 registros (mediana de 5 execuções);
-- [`resultados.csv`](testes/resultados.csv): tempos obtidos, usados no relatório.
+- [`testes_corretude.py`](testes/testes_corretude.py): invariantes da AVL, percursos, Merge Sort comparado com `sorted`, equivalência da fila com a Parte 1, CRUD, contador `qtd_ordens`, alteração de prioridade e invalidação do cache. Também traz um **teste diferencial**: 3.000 operações aleatórias do menu (entradas válidas e inválidas) rodam nas duas versões, e a saída do terminal precisa ser idêntica;
+- [`benchmark.py`](testes/benchmark.py): roda os testes e mede as duas versões com 100, 1.000 e 10.000 registros (5 execuções por cenário, semente fixa 2026);
+- [`contagem_operacoes.py`](testes/contagem_operacoes.py): conta os elementos examinados nas buscas e as comparações nas ordenações e confronta com a complexidade teórica;
+- [`graficos.py`](testes/graficos.py): gera os gráficos de crescimento do tempo em [`testes/graficos/`](testes/graficos).
+
+Arquivos de resultados:
+
+| Arquivo | Conteúdo |
+|---|---|
+| [`resultados.csv`](testes/resultados.csv) | Mediana, desvio padrão, ganho e variação por operação e volume |
+| [`resultados_repeticoes.csv`](testes/resultados_repeticoes.csv) | Tempo de cada uma das 5 repetições |
+| [`contagens.csv`](testes/contagens.csv) | Contagem de operações x teoria |
+| [`saida_benchmark.txt`](testes/saida_benchmark.txt) | Saída real do terminal da execução usada no relatório |
+| [`saida_testes.txt`](testes/saida_testes.txt) | Saída real dos testes de corretude |
+
+### Como reproduzir os resultados
+
+Requisitos: Python 3.10 ou mais recente. O `matplotlib` só é necessário para os gráficos.
 
 ```bash
-python testes/testes_corretude.py   # só os testes
-python testes/benchmark.py          # testes + medições
+python testes/testes_corretude.py   # 1. testes de corretude (~5 s)
+python testes/benchmark.py          # 2. testes + medições (alguns minutos)
+python testes/contagem_operacoes.py # 3. contagem de operações
+pip install matplotlib              # 4. (uma vez) biblioteca de gráficos
+python testes/graficos.py           # 5. gráficos a partir de resultados.csv
 ```
+
+Convenções: ganho (x) = tempo base ÷ tempo otimizado; variação (%) = (base − otimizado) ÷ base × 100. A preparação dos dados não é cronometrada e o coletor de lixo fica desligado durante cada medição.
 
 Com 10.000 registros:
 
 | Operação | Parte 1 | Parte 2 |
 |---|---:|---:|
-| 1.000 buscas por código inexistente | 582 ms | 0,77 ms |
-| Listagem por potência (entrada aleatória) | 4.134 ms | 40 ms |
-| Atender todas as ordens | 4.933 ms | 57 ms |
-| 1.000 verificações "carregador tem ordens?" | 397 ms | 0,22 ms |
-| Cadastrar 10.000 ordens | 2,9 ms | 153 ms |
+| 1.000 buscas por código inexistente | 442 ms | 0,62 ms |
+| Listagem por potência (entrada aleatória) | 3.740 ms | 22 ms |
+| Atender todas as ordens | 4.584 ms | 33 ms |
+| Remover todos os 10.000 carregadores | 1.770 ms | 69 ms |
+| 1.000 verificações "carregador tem ordens?" | 280 ms | 0,12 ms |
+| Cadastrar 10.000 ordens | 3,1 ms | 96 ms |
 
-A Parte 2 perde no cadastro, porque a AVL paga o balanceamento a cada inserção, e na ordenação de uma entrada já decrescente, em que o Insertion Sort faz uma única passada.
+A Parte 2 perde no cadastro, porque a AVL paga o balanceamento a cada inserção, na ordenação de uma entrada já decrescente, em que o Insertion Sort faz uma única passada, e na remoção com só 100 registros, em que o `pop` da lista (feito em C) ainda é mais barato que a remoção recursiva na árvore.
+
+![Crescimento do tempo por volume](testes/graficos/crescimento_tempo.png)
 
 ## Contexto acadêmico
 

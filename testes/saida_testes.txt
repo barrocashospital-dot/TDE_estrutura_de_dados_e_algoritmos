@@ -1,0 +1,10 @@
+[OK] AVL após 5.000 inserções/remoções aleatórias: 476 chaves, altura 11, invariantes válidas, 815 buscas conferidas
+[OK] Inserção sequencial de 4.095 chaves: altura 12 (máximo aceito: 13)
+[OK] Percursos: em ordem [1, 2, 3], pré-ordem [2, 1, 3], pós-ordem [1, 3, 2]
+[OK] Merge Sort igual a sorted() em 3.000 carregadores (ordenação estável)
+[OK] Fila igual à da Parte 1 em 4.000 operações: 1403 atendimentos e 637 desfazer com a mesma ordem
+[OK] CRUD e contador qtd_ordens: criar, transferir e remover ordens; remoção bloqueada com ordens e liberada sem ordens
+[OK] Alteração de prioridade: a ordem muda de posição na fila e o desempate pela chegada é mantido
+[OK] Cache do relatório: reaproveitado sem mudanças e descartado ao cadastrar, alterar e remover carregadores
+[OK] Equivalência com a Parte 1: 3000 operações do menu (válidas e inválidas) com saída idêntica no terminal; 75 carregadores e 185 ordens no fim
+Testes de corretude: OK

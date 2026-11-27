@@ -297,6 +297,46 @@ def criar_ordem(dados, carregador_id, descricao, prioridade):
     return ordem
 
 
+def alterar_carregador_dados(dados, carregador, nome, local, potencia):
+    carregador["nome"] = nome if nome else carregador["nome"]
+    carregador["local"] = local if local else carregador["local"]
+    carregador["potencia_kw"] = potencia
+    dados.cache_potencia = None
+
+
+# Remove um carregador sem ordens associadas. Devolve True se removeu.
+# Verificação pelo contador: O(1); remoção na AVL: O(log n).
+def remover_carregador_dados(dados, carregador):
+    if carregador["qtd_ordens"] > 0:
+        return False
+    dados.carregadores.remover(carregador["codigo"])
+    dados.cache_potencia = None
+    return True
+
+
+# A prioridade faz parte da chave da fila: remove e reinsere o nó,
+# mantendo a sequência de chegada. Ajusta os contadores. O(log n).
+def alterar_ordem_dados(dados, ordem, descricao, novo_carregador,
+                        nova_prioridade):
+    antigo = ordem["carregador_id"]
+    if novo_carregador != antigo:
+        buscar_carregador(dados, antigo)["qtd_ordens"] -= 1
+        buscar_carregador(dados, novo_carregador)["qtd_ordens"] += 1
+
+    dados.fila_prioridade.remover(chave_fila(ordem))
+    ordem["descricao"] = descricao if descricao else ordem["descricao"]
+    ordem["carregador_id"] = novo_carregador
+    ordem["prioridade"] = nova_prioridade
+    dados.fila_prioridade.inserir(chave_fila(ordem), ordem)
+
+
+# Remove uma ordem pendente da árvore de ordens e da fila. O(log n).
+def remover_ordem_dados(dados, ordem):
+    dados.fila_prioridade.remover(chave_fila(ordem))
+    dados.ordens_servico.remover(ordem["codigo"])
+    buscar_carregador(dados, ordem["carregador_id"])["qtd_ordens"] -= 1
+
+
 def atender_proxima(dados):
     ordem = dados.fila_prioridade.minimo()
     if ordem is None:
@@ -432,10 +472,7 @@ def alterar_carregador(dados):
             print("Erro: a potência deve ser positiva e finita.")
             return
 
-    carregador["nome"] = nome if nome else carregador["nome"]
-    carregador["local"] = local if local else carregador["local"]
-    carregador["potencia_kw"] = nova_potencia
-    dados.cache_potencia = None
+    alterar_carregador_dados(dados, carregador, nome, local, nova_potencia)
     print("Carregador alterado com sucesso!")
 
 
@@ -463,8 +500,7 @@ def remover_carregador(dados):
         print("Remoção cancelada.")
         return
 
-    dados.carregadores.remover(codigo)
-    dados.cache_potencia = None
+    remover_carregador_dados(dados, carregador)
     print("Carregador removido com sucesso!")
 
 
@@ -597,16 +633,8 @@ def alterar_ordem(dados):
             print("Erro: a prioridade deve ser 1, 2 ou 3.")
             return
 
-    antigo = ordem["carregador_id"]
-    if novo_carregador != antigo:
-        buscar_carregador(dados, antigo)["qtd_ordens"] -= 1
-        buscar_carregador(dados, novo_carregador)["qtd_ordens"] += 1
-
-    dados.fila_prioridade.remover(chave_fila(ordem))
-    ordem["descricao"] = descricao if descricao else ordem["descricao"]
-    ordem["carregador_id"] = novo_carregador
-    ordem["prioridade"] = nova_prioridade
-    dados.fila_prioridade.inserir(chave_fila(ordem), ordem)
+    alterar_ordem_dados(dados, ordem, descricao, novo_carregador,
+                        nova_prioridade)
     print("Ordem alterada com sucesso!")
 
 
@@ -632,9 +660,7 @@ def remover_ordem(dados):
         print("Remoção cancelada.")
         return
 
-    dados.fila_prioridade.remover(chave_fila(ordem))
-    dados.ordens_servico.remover(codigo)
-    buscar_carregador(dados, ordem["carregador_id"])["qtd_ordens"] -= 1
+    remover_ordem_dados(dados, ordem)
     print("Ordem removida da lista e da fila de prioridade!")
 
 

@@ -1,0 +1,301 @@
+operacao,registros,versao,repeticao,tempo_ms
+Busca existente (1.000 consultas),100,base,1,1.8254
+Busca existente (1.000 consultas),100,base,2,1.8496
+Busca existente (1.000 consultas),100,base,3,1.8289
+Busca existente (1.000 consultas),100,base,4,1.8173
+Busca existente (1.000 consultas),100,base,5,1.8173
+Busca existente (1.000 consultas),100,otimizada,1,0.3109
+Busca existente (1.000 consultas),100,otimizada,2,0.3131
+Busca existente (1.000 consultas),100,otimizada,3,0.3146
+Busca existente (1.000 consultas),100,otimizada,4,0.3131
+Busca existente (1.000 consultas),100,otimizada,5,0.3124
+Busca existente (1.000 consultas),1000,base,1,18.5747
+Busca existente (1.000 consultas),1000,base,2,18.3046
+Busca existente (1.000 consultas),1000,base,3,17.8326
+Busca existente (1.000 consultas),1000,base,4,18.0410
+Busca existente (1.000 consultas),1000,base,5,17.9849
+Busca existente (1.000 consultas),1000,otimizada,1,0.4542
+Busca existente (1.000 consultas),1000,otimizada,2,0.4503
+Busca existente (1.000 consultas),1000,otimizada,3,0.4545
+Busca existente (1.000 consultas),1000,otimizada,4,0.4519
+Busca existente (1.000 consultas),1000,otimizada,5,0.4512
+Busca existente (1.000 consultas),10000,base,1,190.3246
+Busca existente (1.000 consultas),10000,base,2,330.8501
+Busca existente (1.000 consultas),10000,base,3,400.1205
+Busca existente (1.000 consultas),10000,base,4,240.3416
+Busca existente (1.000 consultas),10000,base,5,191.0133
+Busca existente (1.000 consultas),10000,otimizada,1,0.6167
+Busca existente (1.000 consultas),10000,otimizada,2,0.6130
+Busca existente (1.000 consultas),10000,otimizada,3,0.6073
+Busca existente (1.000 consultas),10000,otimizada,4,0.6300
+Busca existente (1.000 consultas),10000,otimizada,5,0.6058
+Busca inexistente (1.000 consultas),100,base,1,3.3119
+Busca inexistente (1.000 consultas),100,base,2,3.3260
+Busca inexistente (1.000 consultas),100,base,3,3.3157
+Busca inexistente (1.000 consultas),100,base,4,3.3835
+Busca inexistente (1.000 consultas),100,base,5,3.3632
+Busca inexistente (1.000 consultas),100,otimizada,1,0.3459
+Busca inexistente (1.000 consultas),100,otimizada,2,0.3450
+Busca inexistente (1.000 consultas),100,otimizada,3,0.3439
+Busca inexistente (1.000 consultas),100,otimizada,4,0.3422
+Busca inexistente (1.000 consultas),100,otimizada,5,0.3455
+Busca inexistente (1.000 consultas),1000,base,1,35.0278
+Busca inexistente (1.000 consultas),1000,base,2,34.7283
+Busca inexistente (1.000 consultas),1000,base,3,34.8124
+Busca inexistente (1.000 consultas),1000,base,4,35.6581
+Busca inexistente (1.000 consultas),1000,base,5,35.8689
+Busca inexistente (1.000 consultas),1000,otimizada,1,0.4605
+Busca inexistente (1.000 consultas),1000,otimizada,2,0.4625
+Busca inexistente (1.000 consultas),1000,otimizada,3,0.4579
+Busca inexistente (1.000 consultas),1000,otimizada,4,0.4584
+Busca inexistente (1.000 consultas),1000,otimizada,5,0.4574
+Busca inexistente (1.000 consultas),10000,base,1,445.0489
+Busca inexistente (1.000 consultas),10000,base,2,367.5483
+Busca inexistente (1.000 consultas),10000,base,3,365.1887
+Busca inexistente (1.000 consultas),10000,base,4,441.8140
+Busca inexistente (1.000 consultas),10000,base,5,445.2661
+Busca inexistente (1.000 consultas),10000,otimizada,1,0.6213
+Busca inexistente (1.000 consultas),10000,otimizada,2,0.6173
+Busca inexistente (1.000 consultas),10000,otimizada,3,0.6120
+Busca inexistente (1.000 consultas),10000,otimizada,4,0.6192
+Busca inexistente (1.000 consultas),10000,otimizada,5,0.6197
+Listagem por potência - aleatória,100,base,1,0.1769
+Listagem por potência - aleatória,100,base,2,0.1748
+Listagem por potência - aleatória,100,base,3,0.1750
+Listagem por potência - aleatória,100,base,4,0.1737
+Listagem por potência - aleatória,100,base,5,0.1774
+Listagem por potência - aleatória,100,otimizada,1,0.1268
+Listagem por potência - aleatória,100,otimizada,2,0.1255
+Listagem por potência - aleatória,100,otimizada,3,0.1270
+Listagem por potência - aleatória,100,otimizada,4,0.1246
+Listagem por potência - aleatória,100,otimizada,5,0.1237
+Listagem por potência - aleatória,1000,base,1,21.8078
+Listagem por potência - aleatória,1000,base,2,21.8165
+Listagem por potência - aleatória,1000,base,3,21.9018
+Listagem por potência - aleatória,1000,base,4,21.8724
+Listagem por potência - aleatória,1000,base,5,21.8638
+Listagem por potência - aleatória,1000,otimizada,1,1.6964
+Listagem por potência - aleatória,1000,otimizada,2,1.6825
+Listagem por potência - aleatória,1000,otimizada,3,1.6598
+Listagem por potência - aleatória,1000,otimizada,4,1.7184
+Listagem por potência - aleatória,1000,otimizada,5,1.6493
+Listagem por potência - aleatória,10000,base,1,3795.3150
+Listagem por potência - aleatória,10000,base,2,3544.2786
+Listagem por potência - aleatória,10000,base,3,3324.2649
+Listagem por potência - aleatória,10000,base,4,4385.5774
+Listagem por potência - aleatória,10000,base,5,3739.9106
+Listagem por potência - aleatória,10000,otimizada,1,21.6962
+Listagem por potência - aleatória,10000,otimizada,2,21.6643
+Listagem por potência - aleatória,10000,otimizada,3,21.3858
+Listagem por potência - aleatória,10000,otimizada,4,21.6044
+Listagem por potência - aleatória,10000,otimizada,5,21.5020
+Listagem por potência - já ordenada,100,base,1,0.0120
+Listagem por potência - já ordenada,100,base,2,0.0110
+Listagem por potência - já ordenada,100,base,3,0.0105
+Listagem por potência - já ordenada,100,base,4,0.0108
+Listagem por potência - já ordenada,100,base,5,0.0105
+Listagem por potência - já ordenada,100,otimizada,1,0.1081
+Listagem por potência - já ordenada,100,otimizada,2,0.1065
+Listagem por potência - já ordenada,100,otimizada,3,0.1077
+Listagem por potência - já ordenada,100,otimizada,4,0.1062
+Listagem por potência - já ordenada,100,otimizada,5,0.1060
+Listagem por potência - já ordenada,1000,base,1,0.1079
+Listagem por potência - já ordenada,1000,base,2,0.1033
+Listagem por potência - já ordenada,1000,base,3,0.1036
+Listagem por potência - já ordenada,1000,base,4,0.1022
+Listagem por potência - já ordenada,1000,base,5,0.1031
+Listagem por potência - já ordenada,1000,otimizada,1,1.3744
+Listagem por potência - já ordenada,1000,otimizada,2,1.3622
+Listagem por potência - já ordenada,1000,otimizada,3,1.3377
+Listagem por potência - já ordenada,1000,otimizada,4,1.3353
+Listagem por potência - já ordenada,1000,otimizada,5,1.3361
+Listagem por potência - já ordenada,10000,base,1,1.0537
+Listagem por potência - já ordenada,10000,base,2,1.0463
+Listagem por potência - já ordenada,10000,base,3,1.0475
+Listagem por potência - já ordenada,10000,base,4,1.0506
+Listagem por potência - já ordenada,10000,base,5,1.0499
+Listagem por potência - já ordenada,10000,otimizada,1,16.5609
+Listagem por potência - já ordenada,10000,otimizada,2,16.4577
+Listagem por potência - já ordenada,10000,otimizada,3,16.6513
+Listagem por potência - já ordenada,10000,otimizada,4,17.4352
+Listagem por potência - já ordenada,10000,otimizada,5,16.2759
+Listagem por potência - inversa,100,base,1,0.4088
+Listagem por potência - inversa,100,base,2,0.4077
+Listagem por potência - inversa,100,base,3,0.4446
+Listagem por potência - inversa,100,base,4,0.4080
+Listagem por potência - inversa,100,base,5,0.4062
+Listagem por potência - inversa,100,otimizada,1,0.1121
+Listagem por potência - inversa,100,otimizada,2,0.1078
+Listagem por potência - inversa,100,otimizada,3,0.1083
+Listagem por potência - inversa,100,otimizada,4,0.1080
+Listagem por potência - inversa,100,otimizada,5,0.1091
+Listagem por potência - inversa,1000,base,1,43.0945
+Listagem por potência - inversa,1000,base,2,42.4998
+Listagem por potência - inversa,1000,base,3,42.3452
+Listagem por potência - inversa,1000,base,4,42.5863
+Listagem por potência - inversa,1000,base,5,42.5011
+Listagem por potência - inversa,1000,otimizada,1,1.3547
+Listagem por potência - inversa,1000,otimizada,2,1.3463
+Listagem por potência - inversa,1000,otimizada,3,1.3518
+Listagem por potência - inversa,1000,otimizada,4,1.3533
+Listagem por potência - inversa,1000,otimizada,5,1.3451
+Listagem por potência - inversa,10000,base,1,7393.9283
+Listagem por potência - inversa,10000,base,2,7011.2138
+Listagem por potência - inversa,10000,base,3,6198.8768
+Listagem por potência - inversa,10000,base,4,7939.5500
+Listagem por potência - inversa,10000,base,5,6975.1491
+Listagem por potência - inversa,10000,otimizada,1,17.1900
+Listagem por potência - inversa,10000,otimizada,2,17.1735
+Listagem por potência - inversa,10000,otimizada,3,17.1967
+Listagem por potência - inversa,10000,otimizada,4,17.1701
+Listagem por potência - inversa,10000,otimizada,5,17.1398
+Listagem por potência - repetida (cache),100,base,1,0.1753
+Listagem por potência - repetida (cache),100,base,2,0.1724
+Listagem por potência - repetida (cache),100,base,3,0.1721
+Listagem por potência - repetida (cache),100,base,4,0.1717
+Listagem por potência - repetida (cache),100,base,5,0.1718
+Listagem por potência - repetida (cache),100,otimizada,1,0.0007
+Listagem por potência - repetida (cache),100,otimizada,2,0.0007
+Listagem por potência - repetida (cache),100,otimizada,3,0.0004
+Listagem por potência - repetida (cache),100,otimizada,4,0.0003
+Listagem por potência - repetida (cache),100,otimizada,5,0.0003
+Listagem por potência - repetida (cache),1000,base,1,22.0872
+Listagem por potência - repetida (cache),1000,base,2,22.0824
+Listagem por potência - repetida (cache),1000,base,3,21.7986
+Listagem por potência - repetida (cache),1000,base,4,21.7248
+Listagem por potência - repetida (cache),1000,base,5,22.2789
+Listagem por potência - repetida (cache),1000,otimizada,1,0.0006
+Listagem por potência - repetida (cache),1000,otimizada,2,0.0005
+Listagem por potência - repetida (cache),1000,otimizada,3,0.0004
+Listagem por potência - repetida (cache),1000,otimizada,4,0.0004
+Listagem por potência - repetida (cache),1000,otimizada,5,0.0004
+Listagem por potência - repetida (cache),10000,base,1,4670.5718
+Listagem por potência - repetida (cache),10000,base,2,4533.8462
+Listagem por potência - repetida (cache),10000,base,3,4162.7464
+Listagem por potência - repetida (cache),10000,base,4,3814.2472
+Listagem por potência - repetida (cache),10000,base,5,3981.7088
+Listagem por potência - repetida (cache),10000,otimizada,1,0.0012
+Listagem por potência - repetida (cache),10000,otimizada,2,0.0006
+Listagem por potência - repetida (cache),10000,otimizada,3,0.0004
+Listagem por potência - repetida (cache),10000,otimizada,4,0.0005
+Listagem por potência - repetida (cache),10000,otimizada,5,0.0004
+Atender todas as ordens,100,base,1,0.4406
+Atender todas as ordens,100,base,2,0.4375
+Atender todas as ordens,100,base,3,0.4313
+Atender todas as ordens,100,base,4,0.4314
+Atender todas as ordens,100,base,5,0.4369
+Atender todas as ordens,100,otimizada,1,0.2747
+Atender todas as ordens,100,otimizada,2,0.2736
+Atender todas as ordens,100,otimizada,3,0.2745
+Atender todas as ordens,100,otimizada,4,0.2716
+Atender todas as ordens,100,otimizada,5,0.2720
+Atender todas as ordens,1000,base,1,45.8501
+Atender todas as ordens,1000,base,2,45.7191
+Atender todas as ordens,1000,base,3,45.6304
+Atender todas as ordens,1000,base,4,45.9227
+Atender todas as ordens,1000,base,5,45.7928
+Atender todas as ordens,1000,otimizada,1,4.0390
+Atender todas as ordens,1000,otimizada,2,4.0644
+Atender todas as ordens,1000,otimizada,3,4.0655
+Atender todas as ordens,1000,otimizada,4,4.0823
+Atender todas as ordens,1000,otimizada,5,4.0808
+Atender todas as ordens,10000,base,1,3622.8253
+Atender todas as ordens,10000,base,2,4649.9726
+Atender todas as ordens,10000,base,3,4583.8217
+Atender todas as ordens,10000,base,4,3857.5971
+Atender todas as ordens,10000,base,5,4728.0840
+Atender todas as ordens,10000,otimizada,1,32.8266
+Atender todas as ordens,10000,otimizada,2,32.8684
+Atender todas as ordens,10000,otimizada,3,32.8707
+Atender todas as ordens,10000,otimizada,4,32.7813
+Atender todas as ordens,10000,otimizada,5,33.0240
+Verificar ordens do carregador (1.000x),100,base,1,2.8318
+Verificar ordens do carregador (1.000x),100,base,2,2.8246
+Verificar ordens do carregador (1.000x),100,base,3,2.8222
+Verificar ordens do carregador (1.000x),100,base,4,2.8250
+Verificar ordens do carregador (1.000x),100,base,5,2.8249
+Verificar ordens do carregador (1.000x),100,otimizada,1,0.1209
+Verificar ordens do carregador (1.000x),100,otimizada,2,0.1195
+Verificar ordens do carregador (1.000x),100,otimizada,3,0.1224
+Verificar ordens do carregador (1.000x),100,otimizada,4,0.1207
+Verificar ordens do carregador (1.000x),100,otimizada,5,0.1201
+Verificar ordens do carregador (1.000x),1000,base,1,27.6391
+Verificar ordens do carregador (1.000x),1000,base,2,27.7652
+Verificar ordens do carregador (1.000x),1000,base,3,27.4900
+Verificar ordens do carregador (1.000x),1000,base,4,27.5597
+Verificar ordens do carregador (1.000x),1000,base,5,28.0030
+Verificar ordens do carregador (1.000x),1000,otimizada,1,0.1210
+Verificar ordens do carregador (1.000x),1000,otimizada,2,0.1215
+Verificar ordens do carregador (1.000x),1000,otimizada,3,0.1226
+Verificar ordens do carregador (1.000x),1000,otimizada,4,0.1188
+Verificar ordens do carregador (1.000x),1000,otimizada,5,0.1192
+Verificar ordens do carregador (1.000x),10000,base,1,279.8121
+Verificar ordens do carregador (1.000x),10000,base,2,277.9832
+Verificar ordens do carregador (1.000x),10000,base,3,278.6409
+Verificar ordens do carregador (1.000x),10000,base,4,356.0745
+Verificar ordens do carregador (1.000x),10000,base,5,343.5989
+Verificar ordens do carregador (1.000x),10000,otimizada,1,0.1195
+Verificar ordens do carregador (1.000x),10000,otimizada,2,0.1169
+Verificar ordens do carregador (1.000x),10000,otimizada,3,0.1183
+Verificar ordens do carregador (1.000x),10000,otimizada,4,0.1165
+Verificar ordens do carregador (1.000x),10000,otimizada,5,0.1156
+Cadastro de ordens,100,base,1,0.0402
+Cadastro de ordens,100,base,2,0.0341
+Cadastro de ordens,100,base,3,0.0355
+Cadastro de ordens,100,base,4,0.0331
+Cadastro de ordens,100,base,5,0.0331
+Cadastro de ordens,100,otimizada,1,0.5275
+Cadastro de ordens,100,otimizada,2,0.5151
+Cadastro de ordens,100,otimizada,3,0.5145
+Cadastro de ordens,100,otimizada,4,0.5245
+Cadastro de ordens,100,otimizada,5,0.5128
+Cadastro de ordens,1000,base,1,0.3160
+Cadastro de ordens,1000,base,2,0.3275
+Cadastro de ordens,1000,base,3,0.3139
+Cadastro de ordens,1000,base,4,0.3134
+Cadastro de ordens,1000,base,5,0.3113
+Cadastro de ordens,1000,otimizada,1,7.3640
+Cadastro de ordens,1000,otimizada,2,7.3321
+Cadastro de ordens,1000,otimizada,3,7.3356
+Cadastro de ordens,1000,otimizada,4,7.3364
+Cadastro de ordens,1000,otimizada,5,7.3442
+Cadastro de ordens,10000,base,1,3.2212
+Cadastro de ordens,10000,base,2,3.1095
+Cadastro de ordens,10000,base,3,3.0997
+Cadastro de ordens,10000,base,4,3.0871
+Cadastro de ordens,10000,base,5,3.1089
+Cadastro de ordens,10000,otimizada,1,96.1872
+Cadastro de ordens,10000,otimizada,2,95.1495
+Cadastro de ordens,10000,otimizada,3,96.9055
+Cadastro de ordens,10000,otimizada,4,97.0688
+Cadastro de ordens,10000,otimizada,5,96.2615
+Remoção de todos os carregadores,100,base,1,0.1113
+Remoção de todos os carregadores,100,base,2,0.1097
+Remoção de todos os carregadores,100,base,3,0.1059
+Remoção de todos os carregadores,100,base,4,0.1050
+Remoção de todos os carregadores,100,base,5,0.1046
+Remoção de todos os carregadores,100,otimizada,1,0.2114
+Remoção de todos os carregadores,100,otimizada,2,0.2048
+Remoção de todos os carregadores,100,otimizada,3,0.2075
+Remoção de todos os carregadores,100,otimizada,4,0.2057
+Remoção de todos os carregadores,100,otimizada,5,0.2042
+Remoção de todos os carregadores,1000,base,1,8.4328
+Remoção de todos os carregadores,1000,base,2,8.5710
+Remoção de todos os carregadores,1000,base,3,8.5761
+Remoção de todos os carregadores,1000,base,4,8.5895
+Remoção de todos os carregadores,1000,base,5,8.5418
+Remoção de todos os carregadores,1000,otimizada,1,3.1273
+Remoção de todos os carregadores,1000,otimizada,2,3.1626
+Remoção de todos os carregadores,1000,otimizada,3,3.2008
+Remoção de todos os carregadores,1000,otimizada,4,3.1733
+Remoção de todos os carregadores,1000,otimizada,5,3.1517
+Remoção de todos os carregadores,10000,base,1,1275.0637
+Remoção de todos os carregadores,10000,base,2,2206.7048
+Remoção de todos os carregadores,10000,base,3,2214.0048
+Remoção de todos os carregadores,10000,base,4,1455.6411
+Remoção de todos os carregadores,10000,base,5,1770.3697
+Remoção de todos os carregadores,10000,otimizada,1,69.0915
+Remoção de todos os carregadores,10000,otimizada,2,69.0689
+Remoção de todos os carregadores,10000,otimizada,3,68.9260
+Remoção de todos os carregadores,10000,otimizada,4,69.0714
+Remoção de todos os carregadores,10000,otimizada,5,69.6610
