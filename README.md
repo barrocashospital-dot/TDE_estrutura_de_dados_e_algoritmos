@@ -1,3 +1,5 @@
+**Português** · [English](README.en.md)
+
 # ERP de Carregadores Elétricos
 
 Sistema em Python (terminal) para gerenciar carregadores elétricos e suas ordens de serviço: cadastro, consulta, alteração e remoção de registros, fila de atendimento por prioridade, histórico com desfazer e relatórios.
